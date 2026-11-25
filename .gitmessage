@@ -1,0 +1,8 @@
+# <타입>(<범위>): <제목>
+#
+# <본문> (선택. 무엇을, 왜 바꿨는지)
+#
+
+# 타입: feat, refactor, style, docs, chore
+# 범위: auth community admin user common docs
+# 예시: feat(common): 공통 컴포넌트 추가 및 변경

@@ -76,12 +76,12 @@ backend/
 
 ## 명령어
 
-| 명령 | 설명 |
-| --- | --- |
-| `bun run check` | Biome 검사 (PR 필수 통과) |
-| `bun run check:fix` | Biome 자동 수정 |
-| `bun run typecheck` | 타입 검사 |
-| `bun test` | 테스트 실행 |
+| 명령                | 설명                      |
+| ------------------- | ------------------------- |
+| `bun run check`     | Biome 검사 (PR 필수 통과) |
+| `bun run check:fix` | Biome 자동 수정           |
+| `bun run typecheck` | 타입 검사                 |
+| `bun test`          | 테스트 실행               |
 
 ## 브랜치와 PR
 

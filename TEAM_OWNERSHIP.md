@@ -22,7 +22,6 @@ Team Lead는 임의로 담당자를 재분배하지 않는다.
 - user
 - communiy
 
-
 ### Main responsibility
 
 - 커뮤니티 화면 및 유저 화면

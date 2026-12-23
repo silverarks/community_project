@@ -11,6 +11,7 @@ tools: Read, Grep, Glob, Bash
 - `AGENTS.md`
 - `TEAM_OWNERSHIP.md`
 - `.claude/rules/clean-code.md`
+- `.claude/rules/backend.md` (`backend/` 변경이 있을 때)
 - 변경된 파일 (`git diff develop...HEAD` 와 `git status` 로 확인)
 - 관련 기존 구현
 
@@ -26,12 +27,13 @@ tools: Read, Grep, Glob, Bash
 
 ## 아키텍처
 
-- `features/vaccine-game` 과 `features/card-game` 사이의 import
-- `components/common`, `layout/`, `hooks/` 가 게임이나 관리자 코드를 import 하는지
-- `src/data/storage.ts` 밖에서의 `window.api` 접근
-- renderer 에서의 파일 시스템 접근
-- 전역 `store/` 에 놓인 게임 진행 상태
+- `features/` 기능 폴더(auth, user, community, admin) 사이의 직접 import
+- `components/common`, `layout/`, `hooks/`, `utils/` 가 기능별 코드(`features/`,
+  `components/<기능>/`, `pages/`)를 import 하는지
+- `pages/` 에 API 호출이나 비즈니스 로직이 직접 들어갔는지 (`features/` 에 있어야 함)
+- 한 기능에서만 쓰는 상태가 전역 `store/` 에 있는지
 - 중복된 도메인 로직
+- `frontend/src/` 의 Bun 전용 API
 - `@/` 별칭을 쓰지 않은 import
 - 폴더 경계 위반
 
@@ -53,14 +55,16 @@ tools: Read, Grep, Glob, Bash
 - 지나치게 큰 컴포넌트, 깊은 중첩
 - 불필요한 추상화, 불필요한 `useEffect`, 중복 상태
 - 안전하지 않은 타입 캐스팅, 모호한 네이밍
+- `clean-code.md` 네이밍 규칙 위반 (camelCase, PascalCase, UPPER_SNAKE_CASE, `is` 접두사)
 
-## Kiosk
+## 안정성
 
-- 터치 동작 (hover 의존 없음)
-- 게임 종료 시 상태 초기화
-- 오프라인 동작 (외부 URL 없음)
+- 외부 URL (CDN, 웹 폰트, 이미지 호스팅)
 - 예외 복구 (Zod 는 `safeParse`)
-- 한국어/영어 지원
+
+## 백엔드
+
+`backend/` 변경이 있으면 `.claude/rules/backend.md` 의 Java 네이밍과 API 규칙을 확인합니다.
 
 ## 출력
 

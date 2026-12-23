@@ -11,7 +11,7 @@ const PACKAGE_MANAGER = new RegExp(
 const GIT_PUSH = new RegExp(`${COMMAND_START}git(?:\\s+-C\\s+\\S+)?\\s+push\\b([^;&|\\n]*)`, "gm");
 
 function block(reason: string): never {
-	process.stderr.write(`[cavac guard] ${reason}\n`);
+	process.stderr.write(`[community guard] ${reason}\n`);
 	process.exit(2);
 }
 

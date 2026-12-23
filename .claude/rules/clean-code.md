@@ -16,7 +16,7 @@
 다음 구조를 피합니다.
 
 - 지나치게 큰 화면 컴포넌트
-- UI, 저장 로직, 게임 로직이 한 파일에 함께 있는 구조
+- UI, API 호출, 비즈니스 로직이 한 파일에 함께 있는 구조
 - 의미 없는 래퍼 컴포넌트
 - 코드 줄 수를 줄이려고만 만든 컴포넌트
 - 기존 공용 컴포넌트와 중복되는 기능별 로컬 컴포넌트
@@ -27,6 +27,19 @@
 - 독립적인 동작을 가지는 경우
 - 의미 있는 UI 개념을 나타내는 경우
 - 가독성을 크게 높이는 경우
+
+## 네이밍 (TS/JS, 회의록 2026-11-26)
+
+| 대상 | 규칙 | 예 |
+| --- | --- | --- |
+| 변수, 함수 | camelCase | `postList`, `fetchPosts` |
+| React 컴포넌트, 타입, 인터페이스 | PascalCase | `PostCard`, `UserProfile` |
+| 상수 | UPPER_SNAKE_CASE | `MAX_TITLE_LENGTH` |
+| Boolean 변수 | `is` 접두사 | `isLoggedIn`, `isOpen` |
+| 파일명 | camelCase | `postApi.ts`, `useAuth.ts` |
+
+들여쓰기, 줄 길이, 따옴표, 세미콜론은 `biome.json` 설정을 따릅니다.
+백엔드(Java) 규칙은 `.claude/rules/backend.md` 를 따릅니다.
 
 ## 함수
 

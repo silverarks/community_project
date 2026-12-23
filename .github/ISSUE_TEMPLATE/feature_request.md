@@ -3,7 +3,7 @@
 name: 기능 (Feature)
 about: 새 기능이나 개선 작업
 title: "[FEAT] 짧은 제목"
-labels: "type: feat"
+labels: "feat"
 assignees: ''
 ---
 

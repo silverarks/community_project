@@ -1,6 +1,7 @@
 // Stop: 코드 변경이 있으면 `bun run check` 와 `bun run typecheck` 를 돌린다.
-// 실패하면 exit 2 로 Claude 가 멈추지 않고 원인을 고치게 한다. (.kiro 의 agent-stop-check 와 같은 역할)
+// 실패하면 exit 2 로 Claude 가 멈추지 않고 원인을 고치게 한다.
 // 마지막으로 통과한 변경 상태와 같으면 다시 돌리지 않는다.
+// backend/ 의 Java 코드는 Biome 과 tsc 검사 대상이 아니라서 감지하지 않는다.
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -8,7 +9,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const projectDir = process.env.CLAUDE_PROJECT_DIR ?? process.cwd();
-const CODE_PATH = /^(src|electron)\/|^[^/]+\.(ts|tsx|json|css|html)$/;
+const CODE_EXTENSION = String.raw`\.(ts|tsx|json|css|html)$`;
+const CODE_PATH = new RegExp(
+	`^(frontend|\\.claude/hooks)/.*${CODE_EXTENSION}|^[^/]+${CODE_EXTENSION}`,
+);
 const OUTPUT_LIMIT = 4000;
 
 function git(args: string[]): string {
@@ -56,7 +60,7 @@ if (changedFiles.length === 0) {
 
 const cacheFile = join(
 	tmpdir(),
-	`cavac-stop-check-${createHash("sha256").update(projectDir).digest("hex").slice(0, 12)}`,
+	`community-stop-check-${createHash("sha256").update(projectDir).digest("hex").slice(0, 12)}`,
 );
 const fingerprint = getFingerprint(changedFiles);
 if (existsSync(cacheFile) && readFileSync(cacheFile, "utf8") === fingerprint) {
@@ -67,7 +71,7 @@ for (const script of ["check", "typecheck"]) {
 	const { isPassed, output } = run(script);
 	if (!isPassed) {
 		process.stderr.write(
-			`[cavac stop-check] \`bun run ${script}\` 실패. 우회하지 말고 원인을 고치세요.\n` +
+			`[community stop-check] \`bun run ${script}\` 실패. 우회하지 말고 원인을 고치세요.\n` +
 				output.slice(-OUTPUT_LIMIT),
 		);
 		process.exit(2);

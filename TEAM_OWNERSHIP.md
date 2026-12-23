@@ -20,7 +20,13 @@ Team Lead는 임의로 담당자를 재분배하지 않는다.
 ### Screens
 
 - user
-- communiy
+- community
+
+### Backend API
+
+- `com.community.common`
+- `com.community.user`
+- `com.community.community`
 
 ### Main responsibility
 
@@ -35,19 +41,34 @@ Team Lead는 임의로 담당자를 재분배하지 않는다.
 
 ### Components
 
-- login
+- auth
 - admin
 
 ### Screens
 
-- login
+- auth
 - admin
+
+### Backend API
+
+- `com.community.auth`
+- `com.community.admin`
 
 ### Main responsibility
 
 - 로그인 화면 및 관리자 화면
-- admin 컴포넌트 및 login 컴포넌트
+- admin 컴포넌트 및 auth 컴포넌트
 - 데이터 관리 및 db
+
+---
+
+## Backend 담당 기준
+
+각 담당자는 프론트엔드 영역과 같은 이름의 백엔드 API 영역을 함께 맡는다.
+`backend/` 의 기능 패키지는 같은 이름의 프론트엔드 영역 담당자가 담당한다.
+
+`com.community.common` (공통 설정, 응답 형식, 예외 처리) 은 프론트엔드 common 과 같이
+이은석이 담당한다.
 
 ---
 

@@ -3,7 +3,7 @@
 name: 버그 리포트 (Bug Report)
 about: 발생한 버그를 보고합니다.
 title: "[BUG] 간단한 버그 설명을 작성하세요."
-labels: "type: fix"
+labels: "fix"
 assignees: ''
 ---
 
@@ -27,10 +27,12 @@ assignees: ''
 
 ## 🖥️ 환경
 
-- 실행 방식: [개발 서버 / 빌드된 exe]
+- 실행 방식: [로컬 개발 서버 / 배포 환경]
 - 운영체제: [예: Windows 11, macOS 15]
-- 화면: [예: 1920x1080 가로]
-- 게임: [백신 제조 / 카드 매치 / 관리자]
+- 브라우저: [예: Chrome 130, Edge 130]
+- 화면 해상도: [예: 1920x1080]
+- 발생 화면: [로그인(auth) / 개인정보(user) / 자유게시판(community) / 관리자(admin)]
+- 로그인 권한: [비로그인 / member / admin]
 
 ## 추가 정보
 

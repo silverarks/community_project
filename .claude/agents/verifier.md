@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: 변경 사항의 최종 검증. check, typecheck, test, build 실행과 범위, 소유권, 아키텍처 검사를 하고 PASS/FAIL 표를 보고합니다. 코드를 수정하지 않습니다.
+description: 변경 사항의 최종 검증. check, typecheck, test, build, 백엔드 테스트 실행과 범위, 소유권, 아키텍처 검사를 하고 PASS/FAIL 표를 보고합니다. 코드를 수정하지 않습니다.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -18,6 +18,16 @@ bun run build
 ```
 
 테스트 파일이 하나도 없어 `bun test` 가 실패하면 `TEST` 는 `SKIP` 으로 적고 이유를 남깁니다.
+`package.json` 에 `build` 스크립트가 없으면 `BUILD` 는 `SKIP` 으로 적고 이유를 남깁니다.
+
+`backend/` 에 변경이 있으면 `backend/` 에서 백엔드 테스트도 실행합니다.
+
+```
+./gradlew test
+```
+
+Windows PowerShell 에서는 `.\gradlew.bat test` 를 씁니다. `backend/` 변경이 없으면 `BACKEND` 는
+`SKIP` 으로 적습니다.
 
 ## 변경 확인
 
@@ -26,12 +36,12 @@ bun run build
 
 ## FAIL 조건
 
-- **SCOPE**: 작업과 관련 없는 파일이 변경됨, 생성 파일(`dist`, `dist-electron`, `release`)이 포함됨
+- **SCOPE**: 작업과 관련 없는 파일이 변경됨, 생성 파일(`dist`, `build`, `node_modules`)이 포함됨
 - **OWNERSHIP**: 조율 없이 다른 담당자의 파일이 변경됨, 담당자 `없음` 경로가 승인 없이 변경됨
 - **ARCHITECTURE**: 하드코딩된 색상, 외부 URL, `npm`/`yarn`/`pnpm` 산출물
-  (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`), 기능 경계 위반,
-  `src/data/storage.ts` 밖의 `window.api`, 중복 공용 구현,
-  `src/`·`electron/` 의 Bun 전용 API, `__dirname`·`require`, `enum`·`namespace`
+  (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`), 기능 경계 위반, 중복 공용 구현,
+  `frontend/src/` 의 Bun 전용 API, `__dirname`·`require`, `enum`·`namespace`,
+  `@/` 별칭을 쓰지 않은 `frontend/src/` 내부 import
 
 ## 보고
 
@@ -39,7 +49,8 @@ bun run build
 CHECK        PASS / FAIL
 TYPECHECK    PASS / FAIL
 TEST         PASS / FAIL / SKIP
-BUILD        PASS / FAIL
+BUILD        PASS / FAIL / SKIP
+BACKEND      PASS / FAIL / SKIP
 SCOPE        PASS / FAIL
 OWNERSHIP    PASS / FAIL
 ARCHITECTURE PASS / FAIL

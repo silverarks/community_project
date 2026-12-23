@@ -1,6 +1,6 @@
 ---
 name: create-issue
-description: 작업 설명으로 저장소 이슈 템플릿에 맞는 GitHub 이슈 초안을 만들고, 승인받아 생성합니다. 생성 후 /start-task 로 이어갈 수 있습니다. 예: /create-issue 백신 결과 화면에 캐러셀 추가
+description: 작업 설명으로 저장소 이슈 템플릿에 맞는 GitHub 이슈 초안을 만들고, 승인받아 생성합니다. 생성 후 /start-task 로 이어갈 수 있습니다. 예: /create-issue 자유게시판 글 검색 기능 추가
 argument-hint: <작업 설명>
 disable-model-invocation: true
 ---
@@ -21,15 +21,21 @@ disable-model-invocation: true
 
 | 종류 | 템플릿 | 제목 접두사 | 라벨 |
 | --- | --- | --- | --- |
-| 새 기능, 개선 | `feature.md` | `[FEAT]` | `type: feat` |
-| 버그 | `bug.md` | `[BUG]` | `type: fix` |
-| 리팩터링, 테스트, 설정, 문서, 디자인 | `feature.md` | `[REFACTOR]` `[TEST]` `[CHORE]` `[DOCS]` `[STYLE]` | `type: refactor` `type: test` `type: chore` `type: docs` `type: style` |
+| 새 기능, 개선 | `feature_request.md` | `[FEAT]` | `feat` |
+| 버그 | `bug_report.md` | `[BUG]` | `fix` |
+| 리팩터링, 설정, 문서, 디자인 | `feature_request.md` | `[REFACTOR]` `[CHORE]` `[DOCS]` `[STYLE]` | `refactor` `chore` `docs` `style` |
+
+라벨은 저장소에 실제로 있는 이름을 씁니다. 생성 전에 `gh label list` 로 라벨이 있는지 확인합니다.
+
+작업 종류는 회의록(2026-11-22)에서 정한 `feat refactor style docs chore` 만 씁니다.
+이슈 템플릿은 bug, feat 두 가지입니다. 버그 이슈의 `fix` 는 템플릿 라벨일 뿐이며,
+브랜치와 PR 의 종류로 `fix` 를 쓰지 않습니다.
 
 판단이 어려우면 사용자에게 묻습니다.
 
 ## 3. 초안 만들기
 
-- **제목**: `<접두사> <한국어 짧은 제목>`. 예: `[FEAT] 백신 결과 화면 캐러셀 추가`
+- **제목**: `<접두사> <한국어 짧은 제목>`. 예: `[FEAT] 자유게시판 글 검색 기능 추가`
 - **본문**: 고른 템플릿의 섹션 제목과 순서를 그대로 씁니다. 템플릿 머리말(`---` 사이)은 넣지 않습니다
   - 작업 설명에서 알 수 있는 내용만 채웁니다. 모르는 내용을 지어내지 않고 `(작성 필요)` 로 남깁니다
   - 기능 이슈의 `완료 조건` 은 확인 가능한 체크리스트로 씁니다

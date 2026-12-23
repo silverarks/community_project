@@ -4,7 +4,7 @@
 
 ## 프로젝트 소개
 
-이 프로젝트는 사용자가 정보를 서로 공유하고, 관리자가 관리자 화면에서 사용자를 관리하는 반응형 커뮤니티 홈페이지입니다.
+이 프로젝트는 사용자가 정보를 서로 공유하고, 관리자가 관리자 화면에서 사용자를 관리하는 커뮤니티 홈페이지입니다.
 
 주요 화면은 다음과 같습니다.
 
@@ -38,7 +38,7 @@
 - `npm`, `yarn`, `pnpm` 명령을 사용하지 않습니다. 패키지 매니저는 Bun만 사용합니다.
 - `frontend/src/`에 Bun 전용 API(`Bun.file`, `bun:sqlite` 등)를 사용하지 않습니다. Bun은 패키지 관리와 개발 명령에만 사용합니다.
 - `package.json`의 `"type": "module"`을 삭제하지 않습니다.
-- 색상을 직접 지정하지 않습니다. `src/styles/globals.css`에 정의된 색상 토큰만 사용합니다.
+- 색상을 직접 지정하지 않습니다. `frontend/src/styles/globals.css`에 정의된 색상 토큰만 사용합니다. (디자인 토큰 확정 후 생성 예정)
 - `enum`과 `namespace`를 사용하지 않습니다. `erasableSyntaxOnly` 설정에 맞춰 `as const` 객체를 사용합니다.
 
 ## 코드 규칙
@@ -46,9 +46,8 @@
 - 들여쓰기는 탭을 사용하고, 한 줄은 최대 100자로 작성합니다. `bun run check`로 확인합니다.
 - 문자열에는 큰따옴표를 사용하고, 문장 끝에는 세미콜론을 붙입니다. 여러 줄의 객체나 배열에는 후행 쉼표를 사용합니다.
 - UI 치수는 1920×1080 화면을 기준으로 px 단위로 작성합니다. 화면 크기와 비율에 따른 전체 스케일 조정은 최상위 스케일 로직이 담당합니다.
-- Tailwind는 모바일 퍼스트 방식으로 사용하고, 반응형 브레이크포인트는 `sm`, `md`, `lg`만 사용합니다. 브레이크포인트별 레이아웃 조정이 필요한 경우에 적용합니다.
-- Zustand 상태는 항상 셀렉터와 함께 읽습니다. 예: `useStore((s) => s.score)`.
-- Zod에서는 `.parse` 대신 `.safeParse`를 사용합니다. 예외가 발생해 부스 화면이 중단되는 일을 방지합니다.
+- Zustand 상태는 항상 셀렉터와 함께 읽습니다. 예: `useAuthStore((s) => s.isLoggedIn)`.
+- Zod에서는 `.parse` 대신 `.safeParse`를 사용합니다. 예외가 발생해 화면이 중단되는 일을 방지합니다.
 - `frontend/src/` 내부 import에는 `@/` 별칭을 사용합니다. 같은 폴더의 파일도 상대 경로(`./`) 대신 `@/`를 사용합니다. `@/`는 `frontend/src/`를 가리킵니다.
 - 컴포넌트의 비활성 prop 이름은 HTML과 동일하게 `disabled`를 사용합니다. 한 컴포넌트 안의 여러 버튼을 각각 제어해야 할 때만 `isSaveDisabled`처럼 대상을 이름에 포함합니다.
 
@@ -68,20 +67,27 @@ frontend/
     utils/
     assets/
 
-backend/
+backend/                          Spring Boot (Gradle Kotlin DSL)
+  build.gradle.kts
+  settings.gradle.kts
   src/
-    main/         기능별 API (common, auth, user, community, admin)
-    resources/    JSON 파일 등 리소스
+    main/
+      java/com/community/         기능별 API 패키지 (common, auth, user, community, admin)
+      resources/                  application.yml, static/, templates/
+    test/java/com/community/      백엔드 테스트
 ```
+
+백엔드 세부 규칙은 `.claude/rules/backend.md`를 따릅니다.
 
 ## 명령어
 
-| 명령                | 설명                      |
-| ------------------- | ------------------------- |
-| `bun run check`     | Biome 검사 (PR 필수 통과) |
-| `bun run check:fix` | Biome 자동 수정           |
-| `bun run typecheck` | 타입 검사                 |
-| `bun test`          | 테스트 실행               |
+| 명령                | 설명                                |
+| ------------------- | ----------------------------------- |
+| `bun run check`     | Biome 검사 (PR 필수 통과)           |
+| `bun run check:fix` | Biome 자동 수정                     |
+| `bun run typecheck` | 타입 검사                           |
+| `bun test`          | 테스트 실행                         |
+| `./gradlew test`    | 백엔드 테스트 (`backend/`에서 실행) |
 
 ## 브랜치와 PR
 

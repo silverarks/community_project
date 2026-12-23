@@ -18,27 +18,27 @@ disable-model-invocation: true
 
 ## 2. 초안 만들기
 
-타입은 `feat fix docs style refactor test chore`, 범위는
-`vaccine card admin common data electron build docs` 중에서 변경 경로를 보고 고릅니다.
-타입과 범위는 영어, 제목과 본문은 한국어로 씁니다.
+타입은 `feat refactor style docs chore` (회의록 2026-11-22), 범위는
+`auth community admin user common docs` (`.gitmessage`) 중에서 변경 경로를 보고 고릅니다.
+타입은 브랜치 이름의 종류와 같게 씁니다. 타입과 범위는 영어, 제목과 본문은 한국어로 씁니다.
 
-**커밋 메시지** (`.gitmessage` 형식)
+**커밋 메시지** (`.gitmessage` 형식, 권장 사항)
 
 ```
-feat(vaccine): 결과 화면 캐러셀 추가
+feat(community): 커뮤니티 홈 화면 구현
 
 무엇을, 왜 바꿨는지
 
-Resolves: #52
+Resolves: #11
 ```
 
-**PR 제목**: `#52 feat(vaccine): 결과 화면 캐러셀 추가`
+**PR 제목**: `#{이슈번호}{종류}:{작업설명}` 형식. 예: `#11feat:커뮤니티 홈 화면 구현`
 
 **PR 본문**: `.github/PULL_REQUEST_TEMPLATE.md` 의 섹션을 그대로 쓰고 채웁니다.
 
 - 설명: 무엇을, 왜
 - 확인 방법: 확인 절차. 화면 변경이면 "스크린샷/gif 를 사람이 추가해야 함" 을 남깁니다
-- 관련 이슈: `Closes #52`
+- 관련 이슈: `Closes #11`
 - 체크리스트: 실제로 확인된 항목만 체크합니다
 - 리뷰어를 위한 참고 사항: 담당자별 변경, cross-owner dependency, 사람이 확인해야 할 사항
 - 추가 정보: verifier 결과 표
@@ -80,3 +80,7 @@ push 나 PR 생성이 실패하면 재시도하기 전에 오류를 그대로 �
 - push 한 브랜치
 - PR 주소
 - 사람이 해야 할 일 (스크린샷 추가, 리뷰어 지정 등)
+
+병합 규칙(회의록 2026-11-22): 다른 팀원 1명의 코드 리뷰 승인과 `check`(Biome) 통과 후
+rebase merge 로 `develop` 에 병합합니다. auto-merge 는 쓰지 않습니다.
+PR 을 직접 병합하지 않고 리뷰어에게 리뷰를 요청하라고 안내합니다.

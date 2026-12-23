@@ -3,7 +3,7 @@ name: implement-screen
 description: 화면(pages)을 담당자 기준 Team 워크플로우로 구현하거나 수정합니다. 구현, 리뷰, 단순화, 검증까지 진행합니다.
 ---
 
-CAVAC Team 워크플로우를 따릅니다. 당신은 Team Lead 이며 기능 코드를 직접 쓰지 않습니다.
+Team 워크플로우를 따릅니다. 당신은 Team Lead 이며 기능 코드를 직접 쓰지 않습니다.
 `.claude/rules/team-work.md` 의 규칙이 모든 단계에 적용됩니다.
 
 1. `AGENTS.md` 를 읽습니다

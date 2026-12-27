@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@import "@/styles/fonts.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* 원시 색상: 컴포넌트에서 직접 쓰지 않고 아래 시맨틱 토큰에서만 참조합니다. */
+:root {
+	--gray-50: #f8f9fa;
+	--gray-100: #f1f3f5;
+	--gray-200: #e5e7eb;
+	--gray-300: #d1d5db;
+	--gray-400: #9ca3af;
+	--gray-500: #6b7280;
+	--gray-600: #4b5563;
+	--gray-700: #374151;
+	--gray-800: #1f2937;
+	--gray-900: #111827;
+	--gray-950: #0b0f17;
+
+	--brand-50: #eef0ff;
+	--brand-100: #e0e3ff;
+	--brand-200: #c6cbff;
+	--brand-300: #a3a8fc;
+	--brand-400: #8183f7;
+	--brand-500: #6461ee;
+	--brand-600: #5245e0;
+	--brand-700: #4537c4;
+	--brand-800: #392f9e;
+	--brand-900: #31297d;
+	--brand-950: #1e1a4a;
+
+	--red-50: #fef2f2;
+	--red-100: #fee2e2;
+	--red-300: #fca5a5;
+	--red-400: #f87171;
+	--red-500: #ef4444;
+	--red-600: #dc2626;
+	--red-700: #b91c1c;
+	--red-900: #450a0a;
+
+	--green-50: #ecfdf5;
+	--green-100: #d1fae5;
+	--green-400: #34d399;
+	--green-500: #10b981;
+	--green-600: #059669;
+	--green-700: #047857;
+	--green-900: #052e1f;
+
+	--yellow-50: #fffbeb;
+	--yellow-100: #fef3c7;
+	--yellow-300: #fcd34d;
+	--yellow-400: #fbbf24;
+	--yellow-500: #f59e0b;
+	--yellow-600: #d97706;
+	--yellow-700: #b45309;
+	--yellow-900: #3a2205;
+
+	--orange-50: #fff7ed;
+	--orange-100: #ffedd5;
+	--orange-300: #fdba74;
+	--orange-400: #fb923c;
+	--orange-500: #f97316;
+	--orange-600: #ea580c;
+	--orange-700: #c2410c;
+	--orange-900: #3b1405;
+
+	--blue-50: #eff6ff;
+	--blue-100: #dbeafe;
+	--blue-300: #93c5fd;
+	--blue-400: #60a5fa;
+	--blue-500: #3b82f6;
+	--blue-600: #2563eb;
+	--blue-700: #1d4ed8;
+	--blue-900: #0f1e45;
+}
+
+@theme {
+	/* Tailwind 기본 색상, 글자 크기, 모서리를 지워 디자인 토큰만 쓰게 합니다. */
+	--color-*: initial;
+	--text-*: initial;
+	--radius-*: initial;
+
+	--font-sans: "Pretendard", system-ui, sans-serif;
+	--font-display: "Jalnan 2", "Pretendard", system-ui, sans-serif;
+
+	--text-display: 40px;
+	--text-display--line-height: 52px;
+	--text-display--letter-spacing: -0.8px;
+	--text-display--font-weight: 700;
+	--text-heading-lg: 28px;
+	--text-heading-lg--line-height: 38px;
+	--text-heading-lg--letter-spacing: -0.28px;
+	--text-heading-lg--font-weight: 700;
+	--text-heading-md: 22px;
+	--text-heading-md--line-height: 30px;
+	--text-heading-md--letter-spacing: -0.22px;
+	--text-heading-md--font-weight: 700;
+	--text-heading-sm: 18px;
+	--text-heading-sm--line-height: 26px;
+	--text-heading-sm--font-weight: 700;
+	--text-body-lg: 18px;
+	--text-body-lg--line-height: 30px;
+	--text-body-lg--font-weight: 400;
+	--text-body-md: 16px;
+	--text-body-md--line-height: 26px;
+	--text-body-md--font-weight: 400;
+	--text-body-sm: 14px;
+	--text-body-sm--line-height: 22px;
+	--text-body-sm--font-weight: 400;
+	--text-label-md: 14px;
+	--text-label-md--line-height: 20px;
+	--text-label-md--font-weight: 500;
+	--text-label-sm: 12px;
+	--text-label-sm--line-height: 16px;
+	--text-label-sm--font-weight: 500;
+	--text-caption: 12px;
+	--text-caption--line-height: 18px;
+	--text-caption--font-weight: 400;
+
+	/* 숫자가 곧 px입니다. 예: p-16 = 16px. 디자인 스케일: 0 2 4 8 12 16 20 24 32 40 48 64 */
+	--spacing: 1px;
+
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+	--radius-full: 9999px;
+
+	--background-color-canvas: var(--gray-50);
+	--background-color-surface: #ffffff;
+	--background-color-surface-hover: var(--gray-50);
+	--background-color-surface-raised: #ffffff;
+	--background-color-subtle: var(--gray-100);
+	--background-color-overlay: rgb(0 0 0 / 40%);
+
+	--text-color-primary: var(--gray-900);
+	--text-color-secondary: var(--gray-600);
+	--text-color-tertiary: var(--gray-500);
+	--text-color-disabled: var(--gray-300);
+	--text-color-inverse: #ffffff;
+	--text-color-on-brand: #ffffff;
+	--text-color-link: var(--brand-600);
+	--text-color-link-visited: var(--brand-800);
+
+	--border-color-default: var(--gray-200);
+	--border-color-subtle: var(--gray-100);
+	--border-color-strong: var(--gray-300);
+	--border-color-focus: var(--brand-500);
+
+	--color-action-primary: var(--brand-600);
+	--color-action-primary-hover: var(--brand-700);
+	--color-action-primary-subtle: var(--brand-50);
+	--color-action-secondary: var(--gray-100);
+	--color-action-secondary-hover: var(--gray-200);
+	--color-action-disabled: var(--gray-100);
+
+	--color-status-success: var(--green-600);
+	--color-status-success-subtle: var(--green-50);
+	--color-status-warning: var(--yellow-600);
+	--color-status-warning-subtle: var(--yellow-50);
+	--color-status-danger: var(--red-600);
+	--color-status-danger-subtle: var(--red-50);
+	--color-status-info: var(--blue-600);
+	--color-status-info-subtle: var(--blue-50);
+
+	--color-community-vote-up: var(--orange-500);
+	--color-community-vote-down: var(--blue-500);
+	--color-community-vote-neutral: var(--gray-400);
+	--color-community-badge-new-bg: var(--brand-50);
+	--color-community-badge-new-text: var(--brand-700);
+	--color-community-badge-hot-bg: var(--orange-50);
+	--color-community-badge-hot-text: var(--orange-700);
+	--color-community-badge-notice-bg: var(--red-50);
+	--color-community-badge-notice-text: var(--red-700);
+	--color-community-role-admin: var(--red-600);
+	--color-community-unread-dot: var(--brand-500);
+	--color-community-notification-count: var(--red-500);
+	--color-community-highlight-mention: var(--yellow-50);
+	--color-community-highlight-mine: var(--brand-50);
+}
+
+@layer base {
+	:root {
+		color-scheme: light;
+	}
+
+	[data-theme="dark"] {
+		color-scheme: dark;
+
+		--background-color-canvas: var(--gray-950);
+		--background-color-surface: var(--gray-900);
+		--background-color-surface-hover: var(--gray-800);
+		--background-color-surface-raised: var(--gray-800);
+		--background-color-subtle: var(--gray-800);
+		--background-color-overlay: rgb(0 0 0 / 64%);
+
+		--text-color-primary: var(--gray-50);
+		--text-color-secondary: var(--gray-300);
+		--text-color-tertiary: var(--gray-400);
+		--text-color-disabled: var(--gray-600);
+		--text-color-inverse: var(--gray-900);
+		--text-color-on-brand: var(--gray-950);
+		--text-color-link: var(--brand-300);
+		--text-color-link-visited: var(--brand-200);
+
+		--border-color-default: var(--gray-800);
+		--border-color-subtle: var(--gray-800);
+		--border-color-strong: var(--gray-600);
+		--border-color-focus: var(--brand-400);
+
+		--color-action-primary: var(--brand-400);
+		--color-action-primary-hover: var(--brand-300);
+		--color-action-primary-subtle: var(--brand-950);
+		--color-action-secondary: var(--gray-800);
+		--color-action-secondary-hover: var(--gray-700);
+		--color-action-disabled: var(--gray-800);
+
+		--color-status-success: var(--green-400);
+		--color-status-success-subtle: var(--green-900);
+		--color-status-warning: var(--yellow-400);
+		--color-status-warning-subtle: var(--yellow-900);
+		--color-status-danger: var(--red-400);
+		--color-status-danger-subtle: var(--red-900);
+		--color-status-info: var(--blue-400);
+		--color-status-info-subtle: var(--blue-900);
+
+		--color-community-vote-up: var(--orange-400);
+		--color-community-vote-down: var(--blue-400);
+		--color-community-vote-neutral: var(--gray-500);
+		--color-community-badge-new-bg: var(--brand-950);
+		--color-community-badge-new-text: var(--brand-200);
+		--color-community-badge-hot-bg: var(--orange-900);
+		--color-community-badge-hot-text: var(--orange-300);
+		--color-community-badge-notice-bg: var(--red-900);
+		--color-community-badge-notice-text: var(--red-300);
+		--color-community-role-admin: var(--red-400);
+		--color-community-unread-dot: var(--brand-400);
+		--color-community-notification-count: var(--red-500);
+		--color-community-highlight-mention: var(--yellow-900);
+		--color-community-highlight-mine: var(--brand-950);
+	}
+
+	body {
+		background-color: var(--background-color-canvas);
+		color: var(--text-color-primary);
+	}
+}

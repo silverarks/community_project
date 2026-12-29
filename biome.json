@@ -1,7 +1,7 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
 	"files": {
-		"includes": ["**", "!dist", "!.claude", "!.agents"]
+		"includes": ["**", "!dist", "!backend/build", "!.claude", "!.agents"]
 	},
 	"formatter": {
 		"enabled": true,

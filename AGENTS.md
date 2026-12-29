@@ -83,6 +83,8 @@ backend/                          Spring Boot (Gradle Kotlin DSL)
 
 | 명령                | 설명                                |
 | ------------------- | ----------------------------------- |
+| `bun run dev`       | 개발 서버 실행                      |
+| `bun run build`     | 배포용 파일 생성 (`dist/`)          |
 | `bun run check`     | Biome 검사 (PR 필수 통과)           |
 | `bun run check:fix` | Biome 자동 수정                     |
 | `bun run typecheck` | 타입 검사                           |

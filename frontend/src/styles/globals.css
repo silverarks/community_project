@@ -177,6 +177,18 @@
 	--color-community-notification-count: var(--red-500);
 	--color-community-highlight-mention: var(--yellow-50);
 	--color-community-highlight-mine: var(--brand-50);
+
+	/* 테마 선택 미리보기: 현재 테마와 무관하게 같은 색이어야 하므로 다크에서 재정의하지 않습니다. */
+	--color-theme-preview-light-bg: var(--gray-50);
+	--color-theme-preview-light-surface: #ffffff;
+	--color-theme-preview-light-border: var(--gray-200);
+	--color-theme-preview-light-text: var(--gray-600);
+	--color-theme-preview-light-brand: var(--brand-600);
+	--color-theme-preview-dark-bg: var(--gray-950);
+	--color-theme-preview-dark-surface: var(--gray-900);
+	--color-theme-preview-dark-border: var(--gray-700);
+	--color-theme-preview-dark-text: var(--gray-300);
+	--color-theme-preview-dark-brand: var(--brand-400);
 }
 
 @layer base {

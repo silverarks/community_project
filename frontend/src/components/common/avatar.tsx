@@ -11,6 +11,7 @@ const avatarVariants = cva(
 				md: "size-32 border-subtle text-label-md",
 				lg: "size-48 border-subtle text-heading-sm",
 				xl: "size-80 border-subtle text-heading-lg",
+				"2xl": "size-88 border-subtle text-heading-lg",
 				authorSm: "size-36 border-2 border-action-primary text-label-md",
 				author: "size-40 border-2 border-action-primary text-label-md",
 			},

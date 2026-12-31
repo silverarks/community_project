@@ -16,6 +16,8 @@ const buttonVariants = cva(
 					"bg-status-danger text-on-brand enabled:hover:bg-status-danger/90 disabled:bg-action-disabled",
 				primarySubtle:
 					"bg-action-primary-subtle text-action-primary enabled:hover:text-action-primary-hover disabled:bg-action-disabled",
+				outline:
+					"border border-strong bg-surface text-primary enabled:hover:bg-surface-hover disabled:border-default disabled:bg-action-disabled",
 				link: "text-link enabled:hover:underline",
 			},
 			size: {

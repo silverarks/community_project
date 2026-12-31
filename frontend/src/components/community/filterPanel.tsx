@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { Checkbox } from "@/components/common/checkbox";
 import { Radio } from "@/components/common/radio";
-import { sidebarCardClass } from "@/components/community/sidebarCard";
+import { sidebarCardClass } from "@/components/common/sidebarCardClass";
 import { cn } from "@/utils/cn";
 
 const sectionTitleClass = "mb-10 text-label-sm text-tertiary";

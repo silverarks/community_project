@@ -1,4 +1,4 @@
-import { sidebarCardClass } from "@/components/community/sidebarCard";
+import { sidebarCardClass } from "@/components/common/sidebarCardClass";
 import { cn } from "@/utils/cn";
 
 const HIGHLIGHTED_RANK_COUNT = 3;

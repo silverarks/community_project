@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/common/avatar";
+import { sidebarCardClass } from "@/components/common/sidebarCardClass";
 import { cn } from "@/utils/cn";
-
-export const sidebarCardClass =
-	"flex w-300 flex-col gap-10 rounded-lg border border-default bg-surface p-20";
 
 interface AuthorCardProps {
 	name: string;
